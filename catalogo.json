@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "generado": "2026-12-11 07:23:04",
+  "sistema": "NATSUYARI SYSTEM v3.4",
+  "tienda": "NATSUYARI — Tienda Principal",
+  "moneda": "S/",
+  "web": "https://stef-970.github.io/Natsuyari/",
+  "productos": [
+    {
+      "id": "chm_01",
+      "id_web": "chompa",
+      "nombre": "Chompa Andina 100% Alpaca",
+      "categoria": "chompas",
+      "descripcion": "Cuello redondo o alto, tejido galga 3 con panel central de motivo andino. Fibra 100% alpaca.",
+      "precio": 180.0,
+      "imagen": "",
+      "imagenesPorColor": {},
+      "colores": [
+        {
+          "id": "beige",
+          "nombre": "Beige",
+          "hex": "#D9C7A7"
+        },
+        {
+          "id": "marron",
+          "nombre": "Marrón",
+          "hex": "#6B4A2E"
+        },
+        {
+          "id": "gris",
+          "nombre": "Gris",
+          "hex": "#8A8580"
+        },
+        {
+          "id": "blanco",
+          "nombre": "Blanco",
+          "hex": "#F5F0E8"
+        },
+        {
+          "id": "verde",
+          "nombre": "Verde",
+          "hex": "#3A6B4A"
+        }
+      ],
+      "disenos": [
+        "Motivo geométrico clásico",
+        "Panel chakana",
+        "Liso con cuello"
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "presentaciones": [
+        "Cuello redondo",
+        "Cuello alto"
+      ],
+      "personalizable": false,
+      "personalizacion": "",
+      "stock": {
+        "total": 220,
+        "porColor": {
+          "beige": 42,
+          "marron": 49,
+          "gris": 40,
+          "blanco": 40,
+          "verde": 49
+        }
+      }
+    },
+    {
+      "id": "cha_01",
+      "id_web": "chalina",
+      "nombre": "Chalina Andina Bordada",
+      "categoria": "chalinas",
+      "descripcion": "Chalina rectangular amplia, tejido liso con borde bordado en grecas. 100% alpaca.",
+      "precio": 90.0,
+      "imagen": "",
+      "imagenesPorColor": {},
+      "colores": [
+        {
+          "id": "beige",
+          "nombre": "Beige",
+          "hex": "#D9C7A7"
+        },
+        {
+          "id": "marron",
+          "nombre": "Marrón",
+          "hex": "#6B4A2E"
+        },
+        {
+          "id": "gris",
+          "nombre": "Gris",
+          "hex": "#8A8580"
+        },
+        {
+          "id": "blanco",
+          "nombre": "Blanco",
+          "hex": "#F5F0E8"
+        },
+        {
+          "id": "verde",
+          "nombre": "Verde",
+          "hex": "#3A6B4A"
+        }
+      ],
+      "disenos": [
+        "Grecas en borde",
+        "Sol naciente bordado",
+        "Lisa con flecos cortos"
+      ],
+      "tallas": [
+        "Única"
+      ],
+      "presentaciones": [
+        "Rectangular amplia"
+      ],
+      "personalizable": false,
+      "personalizacion": "",
+      "stock": {
+        "total": 113,
+        "porColor": {
+          "beige": 23,
+          "marron": 23,
+          "gris": 23,
+          "blanco": 22,
+          "verde": 22
+        }
+      }
+    },
+    {
+      "id": "buf_01",
+      "id_web": "bufanda",
+      "nombre": "Bufanda Tejida con Flecos",
+      "categoria": "bufandas",
+      "descripcion": "Bufanda larga, galga 6, con flecos hechos a mano. 100% alpaca.",
+      "precio": 60.0,
+      "imagen": "",
+      "imagenesPorColor": {},
+      "colores": [
+        {
+          "id": "beige",
+          "nombre": "Beige",
+          "hex": "#D9C7A7"
+        },
+        {
+          "id": "marron",
+          "nombre": "Marrón",
+          "hex": "#6B4A2E"
+        },
+        {
+          "id": "gris",
+          "nombre": "Gris",
+          "hex": "#8A8580"
+        },
+        {
+          "id": "blanco",
+          "nombre": "Blanco",
+          "hex": "#F5F0E8"
+        },
+        {
+          "id": "verde",
+          "nombre": "Verde",
+          "hex": "#3A6B4A"
+        }
+      ],
+      "disenos": [
+        "Liso con flecos",
+        "Tejido grueso de punto",
+        "Acabado artesanal"
+      ],
+      "tallas": [
+        "Única"
+      ],
+      "presentaciones": [
+        "Larga con flecos"
+      ],
+      "personalizable": false,
+      "personalizacion": "",
+      "stock": {
+        "total": 246,
+        "porColor": {
+          "beige": 36,
+          "marron": 65,
+          "gris": 43,
+          "blanco": 53,
+          "verde": 49
+        }
+      }
+    },
+    {
+      "id": "gua_01",
+      "id_web": "guantes",
+      "nombre": "Guantes de Punto Alpaca",
+      "categoria": "guantes",
+      "descripcion": "Guantes de punto con puño elástico y detalle geométrico. 100% alpaca.",
+      "precio": 35.0,
+      "imagen": "",
+      "imagenesPorColor": {},
+      "colores": [
+        {
+          "id": "beige",
+          "nombre": "Beige",
+          "hex": "#D9C7A7"
+        },
+        {
+          "id": "marron",
+          "nombre": "Marrón",
+          "hex": "#6B4A2E"
+        },
+        {
+          "id": "gris",
+          "nombre": "Gris",
+          "hex": "#8A8580"
+        },
+        {
+          "id": "blanco",
+          "nombre": "Blanco",
+          "hex": "#F5F0E8"
+        },
+        {
+          "id": "verde",
+          "nombre": "Verde",
+          "hex": "#3A6B4A"
+        }
+      ],
+      "disenos": [
+        "Detalle geométrico",
+        "Motivo de montaña",
+        "Liso"
+      ],
+      "tallas": [
+        "Única"
+      ],
+      "presentaciones": [
+        "Par con detalle geométrico"
+      ],
+      "personalizable": false,
+      "personalizacion": "",
+      "stock": {
+        "total": 122,
+        "porColor": {
+          "beige": 21,
+          "marron": 21,
+          "gris": 21,
+          "blanco": 21,
+          "verde": 38
+        }
+      }
+    },
+    {
+      "id": "gor_01",
+      "id_web": "gorro",
+      "nombre": "Gorro Andino Motivo Montaña",
+      "categoria": "gorros",
+      "descripcion": "Gorro de punto con forro liso y motivo de montaña en el doblez. 100% alpaca.",
+      "precio": 30.0,
+      "imagen": "",
+      "imagenesPorColor": {},
+      "colores": [
+        {
+          "id": "beige",
+          "nombre": "Beige",
+          "hex": "#D9C7A7"
+        },
+        {
+          "id": "marron",
+          "nombre": "Marrón",
+          "hex": "#6B4A2E"
+        },
+        {
+          "id": "gris",
+          "nombre": "Gris",
+          "hex": "#8A8580"
+        },
+        {
+          "id": "blanco",
+          "nombre": "Blanco",
+          "hex": "#F5F0E8"
+        },
+        {
+          "id": "verde",
+          "nombre": "Verde",
+          "hex": "#3A6B4A"
+        }
+      ],
+      "disenos": [
+        "Silueta de montañas",
+        "Motivo de pinos",
+        "Liso con doblez"
+      ],
+      "tallas": [
+        "Única"
+      ],
+      "presentaciones": [
+        "Con motivo de montaña"
+      ],
+      "personalizable": false,
+      "personalizacion": "",
+      "stock": {
+        "total": 117,
+        "porColor": {
+          "beige": 21,
+          "marron": 21,
+          "gris": 21,
+          "blanco": 21,
+          "verde": 33
+        }
+      }
+    }
+  ]
+}
