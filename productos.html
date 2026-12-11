@@ -438,6 +438,22 @@
       font-weight: 600;
       letter-spacing: 0.03em;
     }
+    .chip-web {
+      display: inline-block;
+      margin: 0.3rem 0.15rem 0;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(47, 107, 79, 0.12);
+      color: #2F6B4F;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      vertical-align: middle;
+    }
+    .chip-web.chip-agotado {
+      background: rgba(166, 66, 58, 0.13);
+      color: #A6423A;
+    }
     .tarjeta-cuerpo {
       padding: 1.25rem;
       display: flex;
@@ -786,6 +802,22 @@
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.03em;
+    }
+    .chip-web {
+      display: inline-block;
+      margin: 0.3rem 0.15rem 0;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(47, 107, 79, 0.12);
+      color: #2F6B4F;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      vertical-align: middle;
+    }
+    .chip-web.chip-agotado {
+      background: rgba(166, 66, 58, 0.13);
+      color: #A6423A;
     }
     .ficha-item span, .ficha-item a {
       color: var(--texto-suave);
@@ -3813,7 +3845,7 @@
     ];
 
 
-    const PRODUCTOS = [
+    var PRODUCTOS = [
       {
         id: "chompa",
         nombre: "Chompa",
@@ -3940,6 +3972,72 @@
     ];
 
 
+    /* ========== CATÁLOGO DINÁMICO — NATSUYARI SYSTEM v3.3 ==============
+       El sistema de la tienda publica catalogo.json en ESTE repositorio
+       (botón «Publicar ahora en la web» del módulo Web oficial).
+       Si existe, sustituye al catálogo embebido; si no carga, la web
+       sigue mostrando el catálogo de abajo (respaldo). Las fotos también
+       tienen respaldo base64 por si la imagen del repositorio no carga. */
+    function respaldoImg(p, colorId) {
+      var base = p.id_web || p.id;
+      return (typeof IMG_DATA !== "undefined" &&
+              (IMG_DATA[base + "_" + (colorId || "")] || IMG_DATA[base])) || "";
+    }
+
+    function etiquetaImg(p, colorId) {
+      var src = (p.imagenesPorColor && colorId && p.imagenesPorColor[colorId]) ||
+                p.imagen || "";
+      var fb = respaldoImg(p, colorId);
+      var extra = fb ? ' onerror="this.onerror=null;this.src=\'' + fb + '\'"' : '';
+      return '<img src="' + src + '" alt="' + p.nombre +
+        (p.colorFijo ? ' ' + p.colorFijo.nombre : '') +
+        ' 100% alpaca NATSUYARI" loading="lazy" width="400" height="300"' +
+        extra + '>';
+    }
+
+    function cargarCatalogoWeb() {
+      fetch("catalogo.json?v=" + Date.now())
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !data.productos || !data.productos.length) return;
+          PRODUCTOS = data.productos.map(function (q) {
+            var p = {
+              id: q.id, id_web: q.id_web || q.id, nombre: q.nombre,
+              categoria: q.categoria,
+              descripcion: q.descripcion, precio: q.precio,
+              imagen: q.imagen || "",
+              imagenesPorColor: {},
+              colores: q.colores || [],
+              diseños: q.disenos || q["diseños"] || [],
+              tallas: q.tallas || [],
+              presentaciones: q.presentaciones || [],
+              personalizable: !!q.personalizable,
+              personalizacion: q.personalizacion || "",
+              stock: q.stock || null
+            };
+            (p.colores || []).forEach(function (c) {
+              var ruta = (q.imagenesPorColor || {})[c.id];
+              if (ruta) {
+                p.imagenesPorColor[c.id] = ruta;
+              } else {
+                var fbk = (q.id_web || q.id) + "_" + c.id;
+                if (typeof IMG_DATA !== "undefined" && IMG_DATA[fbk]) {
+                  p.imagenesPorColor[c.id] = IMG_DATA[fbk];
+                }
+              }
+            });
+            var primerId = (p.colores[0] || {}).id;
+            if (!p.imagen) {
+              p.imagen = (primerId && p.imagenesPorColor[primerId]) ||
+                ((typeof IMG_DATA !== "undefined" && IMG_DATA[q.id_web || q.id]) || "");
+            }
+            return p;
+          });
+          pintarProductos();
+        })
+        .catch(function () { /* sin catalogo.json: queda el catálogo embebido */ });
+    }
+
     const HITOS = [
       {
         anio: "Año 0",
@@ -4020,7 +4118,7 @@
 
     function tarjetaProducto(p) {
       var media = p.imagen
-        ? '<img src="' + p.imagen + '" alt="' + p.nombre + (p.colorFijo ? ' ' + p.colorFijo.nombre : '') + ' 100% alpaca NATSUYARI" loading="lazy" width="400" height="300">'
+        ? etiquetaImg(p, p.colorFijo ? p.colorFijo.id : null)
         : svgProducto(p.categoria);
 
       var colorFijoAttr = p.colorFijo
@@ -4052,6 +4150,21 @@
 
       var tituloExtra = p.colorFijo ? ' · ' + p.colorFijo.nombre : '';
 
+      /* v3.3: personalización y agotados desde catalogo.json */
+      var persoHtml = p.personalizable
+        ? '<span class="chip-web">Personalizable' +
+          (p.personalizacion ? ' — ' + p.personalizacion : '') + '</span>'
+        : '';
+      var agotadoHtml = '';
+      if (p.stock && typeof p.stock === "object") {
+        var quedan = p.colorFijo && p.stock.porColor
+          ? (p.stock.porColor[p.colorFijo.id] || 0)
+          : (typeof p.stock.total === "number" ? p.stock.total : -1);
+        if (quedan === 0) {
+          agotadoHtml = '<span class="chip-web chip-agotado">Agotado temporalmente</span>';
+        }
+      }
+
       return `
         <article class="tarjeta-producto" role="listitem" data-id="${p.id}"${colorFijoAttr}>
           <div class="tarjeta-img">
@@ -4061,6 +4174,7 @@
           <div class="tarjeta-cuerpo">
             <h3 class="tarjeta-nombre">${p.nombre}${tituloExtra}</h3>
             <p class="tarjeta-desc">${p.descripcion}</p>
+            ${agotadoHtml}${persoHtml}
             <div class="opciones-producto">
               <div class="opcion-grupo">
                 <label>Color</label>
@@ -4155,6 +4269,10 @@
           if (prod && prod.imagenesPorColor && prod.imagenesPorColor[colorId]) {
             var img = card.querySelector(".tarjeta-img img");
             if (img) {
+              img.onerror = function () {
+                this.onerror = null;
+                this.src = respaldoImg(prod, colorId);
+              };
               img.src = prod.imagenesPorColor[colorId];
               img.alt = prod.nombre + " color " + (btn.getAttribute("data-color-nombre") || colorId);
             }
@@ -4549,7 +4667,11 @@
         "<div><strong>Colores:</strong> " + colores + "</div>" +
         "<div><strong>Diseños:</strong> " + diseños + "</div>" +
         "<div><strong>Tallas:</strong> " + tallas + "</div>" +
-        "<div><strong>Origen:</strong> Puno, Perú — trazabilidad RAS + QR</div>";
+        "<div><strong>Origen:</strong> Puno, Perú — trazabilidad RAS + QR</div>" +
+        (p.personalizable
+          ? "<div><strong>Personalización:</strong> " +
+            (p.personalizacion || "Sí — consulta diseños a medida por WhatsApp") + "</div>"
+          : "");
       overlay.hidden = false;
       void overlay.offsetWidth;
       overlay.classList.add("abierto");
@@ -4594,6 +4716,7 @@
       /* Datos */
       cargarPedido();
       pintarProductos();
+      cargarCatalogoWeb();   /* v3.3: usa catalogo.json si el sistema ya publicó */
       pintarProceso();
       pintarTimeline();
       actualizarBadge();
