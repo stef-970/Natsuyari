@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generado": "2026-12-14 07:36:35",
+  "generado": "2026-12-14 07:38:22",
   "sistema": "NATSUYARI SYSTEM v3.7",
   "tienda": "NATSUYARI — Tienda Principal",
   "moneda": "S/",
@@ -307,6 +307,43 @@
           "gris": 21,
           "blanco": 21,
           "verde": 77
+        }
+      }
+    },
+    {
+      "id": "chm_02",
+      "id_web": "chompa",
+      "nombre": "Producto de prueba",
+      "categoria": "chompas",
+      "descripcion": "Producto de prueba, no pensarlo mucho",
+      "precio": 25.0,
+      "imagen": "",
+      "imagenesPorColor": {},
+      "colores": [
+        {
+          "id": "beige",
+          "nombre": "Beige",
+          "hex": "#D9C7A7"
+        }
+      ],
+      "disenos": [
+        "Motivo geométrico clásico",
+        "Panel chakana",
+        "Liso con cuello"
+      ],
+      "tallas": [
+        "M"
+      ],
+      "presentaciones": [
+        "Cuello redondo",
+        "Cuello alto"
+      ],
+      "personalizable": true,
+      "personalizacion": "",
+      "stock": {
+        "total": 100,
+        "porColor": {
+          "beige": 100
         }
       }
     }
