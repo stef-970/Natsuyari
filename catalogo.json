@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generado": "2026-12-11 07:23:04",
-  "sistema": "NATSUYARI SYSTEM v3.4",
+  "generado": "2026-12-14 07:36:35",
+  "sistema": "NATSUYARI SYSTEM v3.7",
   "tienda": "NATSUYARI — Tienda Principal",
   "moneda": "S/",
   "web": "https://stef-970.github.io/Natsuyari/",
@@ -60,13 +60,13 @@
       "personalizable": false,
       "personalizacion": "",
       "stock": {
-        "total": 220,
+        "total": 239,
         "porColor": {
-          "beige": 42,
-          "marron": 49,
-          "gris": 40,
+          "beige": 43,
+          "marron": 40,
+          "gris": 76,
           "blanco": 40,
-          "verde": 49
+          "verde": 40
         }
       }
     },
@@ -120,12 +120,12 @@
       "personalizable": false,
       "personalizacion": "",
       "stock": {
-        "total": 113,
+        "total": 138,
         "porColor": {
-          "beige": 23,
+          "beige": 41,
           "marron": 23,
-          "gris": 23,
-          "blanco": 22,
+          "gris": 29,
+          "blanco": 23,
           "verde": 22
         }
       }
@@ -180,13 +180,13 @@
       "personalizable": false,
       "personalizacion": "",
       "stock": {
-        "total": 246,
+        "total": 285,
         "porColor": {
-          "beige": 36,
-          "marron": 65,
-          "gris": 43,
-          "blanco": 53,
-          "verde": 49
+          "beige": 59,
+          "marron": 36,
+          "gris": 113,
+          "blanco": 36,
+          "verde": 41
         }
       }
     },
@@ -240,13 +240,13 @@
       "personalizable": false,
       "personalizacion": "",
       "stock": {
-        "total": 122,
+        "total": 160,
         "porColor": {
           "beige": 21,
           "marron": 21,
           "gris": 21,
-          "blanco": 21,
-          "verde": 38
+          "blanco": 35,
+          "verde": 62
         }
       }
     },
@@ -300,13 +300,13 @@
       "personalizable": false,
       "personalizacion": "",
       "stock": {
-        "total": 117,
+        "total": 169,
         "porColor": {
           "beige": 21,
-          "marron": 21,
+          "marron": 29,
           "gris": 21,
           "blanco": 21,
-          "verde": 33
+          "verde": 77
         }
       }
     }
